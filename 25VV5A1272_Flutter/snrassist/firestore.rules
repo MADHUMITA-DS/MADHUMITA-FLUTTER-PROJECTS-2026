@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// Production rules for the snrassist companion app.
+// Mirrors exactly the queries the app performs (see lib/data/repositories and
+// lib/data/firestore_paths.dart). Rule intent:
+//   - Only signed-in users can touch anything.
+//   - Profile documents belong to their owner for writes; any signed-in user
+//     may read (linked caregivers/seniors render each other's profiles).
+//   - Domain collections (meds, logs, alerts, vault) are symmetric: a senior
+//     creates alerts/logs, a caregiver resolves them, and the health monitor
+//     writes deterministic alert ids. Enforcing the senior<->caregiver link at
+//     the rule level requires embedding caregiverIds on each domain doc; that
+//     is intentionally left for a later hardening pass.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow read: if signedIn();
+      allow update: if signedIn() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    match /medications/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+
+    match /medication_logs/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+
+    match /emergency_alerts/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+
+    match /benefits_vault/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+  }
+}

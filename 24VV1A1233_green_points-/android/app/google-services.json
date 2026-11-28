@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "116238084618",
+    "project_id": "green-points-rewards",
+    "storage_bucket": "green-points-rewards.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:116238084618:android:4b15a7e8fca6709a4f0df3",
+        "android_client_info": {
+          "package_name": "com.example.green_points"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1DIBOFCi7Uk7aHkXP8TAa0qfMl4pDRik"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

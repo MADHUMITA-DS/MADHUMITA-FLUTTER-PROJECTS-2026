@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Emergency Help App - Create your account">
+  <title>Register — Emergency Help App</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+
+    <!-- ===== Left Brand Panel ===== -->
+    <div class="brand-panel">
+      <div class="brand-content">
+        <div class="brand-logo">
+          <i class="bi bi-shield-fill-check"></i>
+        </div>
+        <h1>Emergency Help App</h1>
+        <p class="tagline">Help is just one click away.</p>
+        <p class="brand-desc">
+          Connect with emergency services and trusted contacts quickly when you need help.
+        </p>
+
+        <div class="brand-visual">
+          <div class="stat-box">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Available</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">5s</span>
+            <span class="stat-label">Response</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Free</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Right Form Panel ===== -->
+    <div class="form-panel">
+      <div class="form-card">
+
+        <div class="form-header">
+          <h2>Create Account</h2>
+          <p>Sign up for your Emergency Help account</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="reg-fullname">Full Name</label>
+            <div class="input-wrapper">
+              <i class="bi bi-person input-icon"></i>
+              <input type="text" id="reg-fullname" placeholder="Enter your full name" autocomplete="name">
+            </div>
+            <div class="error-msg" id="reg-fullname-error"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <div class="input-wrapper">
+              <i class="bi bi-envelope input-icon"></i>
+              <input type="email" id="reg-email" placeholder="Enter your email" autocomplete="email">
+            </div>
+            <div class="error-msg" id="reg-email-error"></div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="reg-phone">Phone Number</label>
+            <div class="input-wrapper">
+              <i class="bi bi-telephone input-icon"></i>
+              <input type="tel" id="reg-phone" placeholder="Enter your phone number" autocomplete="tel">
+            </div>
+            <div class="error-msg" id="reg-phone-error"></div>
+          </div>
+
+          <!-- Username -->
+          <div class="form-group">
+            <label for="reg-username">Username</label>
+            <div class="input-wrapper">
+              <i class="bi bi-at input-icon"></i>
+              <input type="text" id="reg-username" placeholder="Choose a username" autocomplete="username">
+            </div>
+            <div class="error-msg" id="reg-username-error"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <div class="input-wrapper">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" id="reg-password" placeholder="Create a password" autocomplete="new-password">
+              <button type="button" class="toggle-password" onclick="EmergencyApp.togglePassword('reg-password', this)" aria-label="Toggle password visibility">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="strength-meter" id="strength-meter">
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+            </div>
+            <div class="strength-text" id="strength-text"></div>
+            <div class="error-msg" id="reg-pass-error"></div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="reg-confirm-password">Confirm Password</label>
+            <div class="input-wrapper">
+              <i class="bi bi-lock-fill input-icon"></i>
+              <input type="password" id="reg-confirm-password" placeholder="Confirm your password" autocomplete="new-password">
+              <button type="button" class="toggle-password" onclick="EmergencyApp.togglePassword('reg-confirm-password', this)" aria-label="Toggle password visibility">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="error-msg" id="reg-confirm-error"></div>
+          </div>
+
+          <!-- Divider -->
+          <div class="divider">
+            <span>Emergency Contact</span>
+          </div>
+
+          <!-- Emergency Contact Name -->
+          <div class="form-group">
+            <label for="reg-emergency-name">Emergency Contact Name</label>
+            <div class="input-wrapper">
+              <i class="bi bi-person-hearts input-icon"></i>
+              <input type="text" id="reg-emergency-name" placeholder="Contact person's name">
+            </div>
+          </div>
+
+          <!-- Emergency Contact Phone -->
+          <div class="form-group">
+            <label for="reg-emergency-phone">Emergency Contact Phone</label>
+            <div class="input-wrapper">
+              <i class="bi bi-telephone-plus input-icon"></i>
+              <input type="tel" id="reg-emergency-phone" placeholder="Contact person's phone">
+            </div>
+          </div>
+
+          <!-- Terms -->
+          <div class="form-group">
+            <div class="form-check">
+              <input type="checkbox" id="reg-terms">
+              <label for="reg-terms">I agree to the <a href="#" onclick="event.preventDefault(); alert('Terms & Conditions are not available in this demo.');">Terms and Conditions</a> and <a href="#" onclick="event.preventDefault(); alert('Privacy Policy is not available in this demo.');">Privacy Policy</a></label>
+            </div>
+            <div class="error-msg" id="reg-terms-error"></div>
+          </div>
+
+          <!-- Register Button -->
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="register-submit">
+            <span class="btn-text"><i class="bi bi-person-plus me-1"></i> Create Account</span>
+            <span class="spinner"></span>
+          </button>
+
+        </form>
+
+        <!-- Login Link -->
+        <p class="auth-footer">
+          Already have an account? <a href="login.html">Login</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- App Script -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

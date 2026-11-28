@@ -1,0 +1,25 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "snrassist-ea024",
+          "appId": "1:1035074944158:android:13d637a8a32061ca5ecf8f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      }
+    },
+    "dart": {
+      "lib/firebase_options.dart": {
+        "projectId": "snrassist-ea024",
+        "configurations": {
+          "android": "1:1035074944158:android:13d637a8a32061ca5ecf8f",
+          "ios": "1:1035074944158:ios:34246c60d322b7765ecf8f"
+        }
+      }
+    }
+  }
+}

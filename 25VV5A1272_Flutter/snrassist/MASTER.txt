@@ -1,0 +1,251 @@
+# ROLE & GOAL
+You are a Staff Mobile Engineer and Expert UI/UX Designer specializing in Flutter, Dart, and Firebase. Your mission is to build "SnrAssist" (Tagline: "Your Senior Care Companion")—a production-ready, dual-login cross-platform application for Senior Citizens and their Caregivers/Admins.
+
+---
+
+## 1. REFERENCE MATERIALS & UI IMPROVEMENT DIRECTIVE (CRITICAL)
+* **Feature Reference:** You MUST use this entire Master Prompt as your absolute source of truth for all features, system architecture, database logic, and state management.
+* **Visual Reference:** You MUST use `ui.png` as your structural and layout reference for all screens.
+* **UI Improvement Mandate:** Do NOT copy the reference image blindly. You must proactively **improve** the UI to make it clean, modern, and senior-accessible:
+  * Eliminate clutter and clumsiness.
+  * Correct all typos and mislabeled placeholders from the design mockups.
+  * Use clear, high-contrast, context-appropriate iconography and meaningful empty states.
+  * Ensure Login, Register, Dashboards, and Tracking views feel alive, intuitive, and production-grade.
+
+---
+
+## 2. ASSET CONFIGURATION & BRAND IDENTITY (CRITICAL)
+
+### App Launcher Icon Configuration (APK & Debug/Release Builds)
+* **Launcher Icon Asset:** Use `appicon.png` located in the project workspace root.
+* **Configuration:** Configure `flutter_launcher_icons` in `pubspec.yaml`:
+  ```yaml
+  dev_dependencies:
+    flutter_launcher_icons: ^0.13.1
+
+  flutter_launcher_icons:
+    android: "launcher_icon"
+    ios: true
+    image_path: "appicon.png"
+    min_sdk_android: 21
+    adaptive_icon_background: "#1E5A96"
+    adaptive_icon_foreground: "appicon.png"
+
+    Build Execution: Always verify launcher icon generation using dart run flutter_launcher_icons before finalizing application packaging.
+
+In-App Logo & Visual Identity
+
+    UI Logo Asset: Use logonobg.png (transparent background logo) located at assets/images/logonobg.png.
+
+    Asset Registration: Ensure pubspec.yaml declares:
+    YAML
+
+    flutter:
+      assets:
+        - assets/images/logonobg.png
+
+    UI Usage Rules:
+
+        Splash Screen (Screen 01): Prominent center placement with smooth fade/scale animation.
+
+        Welcome & Auth Screens (Screens 02 & 03): Displayed neatly in the top header with the tagline "Your Senior Care Companion".
+
+        Caregiver & Senior Dashboards (Screens 04 & 09): Displayed compactly inside the AppBar/Header without cluttering critical action widgets or emergency controls.
+
+        Never Overuse: Do not place the logo on utility/tracking screens where immediate readability (SOS, Maps, Meds) is required.
+
+Brand Design Tokens
+
+    Colors (extracted from SnrAssist identity):
+
+        Primary Blue: #1E5A96 (Headers, main navigation, primary actions)
+
+        Deep Slate Blue: #0F2C4C (High-contrast typography)
+
+        Accent Orange: #F28C38 (Action items, medicine reminder pills, badges)
+
+        Urgent Red: #D32F2F (SOS triggers, missed dose alerts, emergency voice memos)
+
+        Success Green: #2E7D32 (Taken medications, safe battery levels, active location beacons)
+
+        Background Tint: #F5F9FD (Non-glare, eye-friendly surface for seniors)
+
+        Card Surface: #FFFFFF with smooth shadows (blurRadius: 12, offset: Offset(0, 4))
+
+Senior UI Accessibility Standards
+
+    Minimum touch target: 56.h x 56.w.
+
+    Text contrast ratio strictly ≥7:1.
+
+    Clear text labels accompanying every icon (no ambiguous icon-only buttons).
+
+3. STRICT RESPONSIVE & ADAPTIVE UI RULES
+
+To guarantee the UI never experiences RenderFlex overflowed errors and adapts seamlessly across compact phones, standard devices, and tablets:
+
+    Sizing Engine (flutter_screenutil):
+
+        Wrap MaterialApp in ScreenUtilInit with a base design size of Size(375, 812).
+
+        Use .w for widths, .h for heights, .r for radii/padding, and .sp for typography. Never hardcode static pixel values for layouts.
+
+    Layout Constraints:
+
+        Clamp text scale using MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3) so OS-level accessibility font enlargements do not break screen layouts.
+
+        Wrap all scrollable screen content in SingleChildScrollView with a BouncingScrollPhysics or ClampingScrollPhysics.
+
+        ALWAYS wrap main screen bodies in a SafeArea.
+
+        In dynamic rows and columns, use Expanded and Flexible rather than fixed-width boxes to distribute space proportionally.
+
+4. SYSTEM ARCHITECTURE & TECH STACK
+
+    Framework: Flutter (Latest Stable, Sound Null Safety)
+
+    State Management: Riverpod (flutter_riverpod)
+
+    Backend: Firebase (Auth, Firestore, Cloud Storage, Firebase Cloud Messaging)
+
+    Hardware & Device Integrations:
+
+        geolocator & google_maps_flutter (Continuous & on-demand location beacon)
+
+        battery_plus (Background battery percentage & charging status telemetry)
+
+        record & audioplayers (Emergency voice memo capture and streaming playback)
+
+        fl_chart (Medicine adherence trends and battery discharge curves)
+
+        flutter_local_notifications (Immediate scheduled alarm notifications)
+
+5. FIRESTORE DATABASE SCHEMA
+JSON
+
+// Collection: users
+{
+  "uid": "STRING (PK)",
+  "name": "STRING",
+  "role": "STRING ('senior' | 'caregiver')",
+  "email": "STRING",
+  "phone": "STRING",
+  "linkedUids": ["ARRAY of STRINGs"],
+  "batteryLevel": 85,
+  "isLocationSharing": true,
+  "lastLocation": {
+    "latitude": 17.72,
+    "longitude": 83.30,
+    "timestamp": "TIMESTAMP"
+  },
+  "fcmToken": "STRING",
+  "createdAt": "TIMESTAMP"
+}
+
+// Collection: medications
+{
+  "id": "STRING (PK)",
+  "seniorId": "STRING (FK -> users.uid)",
+  "createdBy": "STRING (FK -> users.uid)",
+  "name": "STRING",
+  "dosage": "STRING (e.g., '500mg', '1 Tablet')",
+  "scheduleTimes": ["09:00", "13:00", "21:00"],
+  "instructions": "STRING (e.g., 'Take with warm water after breakfast')",
+  "dos": ["STRING"],
+  "donts": ["STRING"],
+  "isActive": true
+}
+
+// Collection: medication_logs
+{
+  "id": "STRING (PK)",
+  "medicationId": "STRING (FK)",
+  "seniorId": "STRING (FK)",
+  "scheduledTime": "TIMESTAMP",
+  "status": "STRING ('taken' | 'skipped' | 'pending')",
+  "respondedAt": "TIMESTAMP"
+}
+
+// Collection: emergency_alerts
+{
+  "id": "STRING (PK)",
+  "seniorId": "STRING (FK)",
+  "caregiverIds": ["ARRAY of STRINGs"],
+  "type": "STRING ('sos_tap' | 'voice_message' | 'low_battery' | 'med_missed')",
+  "location": {"latitude": 17.72, "longitude": 83.30},
+  "voiceBase64": "STRING (nullable, base64 audio)",
+  "timestamp": "TIMESTAMP",
+  "isResolved": false
+}
+
+// Collection: benefits_vault
+{
+  "id": "STRING (PK)",
+  "category": "STRING ('bus' | 'railway' | 'temple' | 'hospital')",
+  "title": "STRING",
+  "discountDescription": "STRING",
+  "eligibility": "STRING",
+  "howToAvail": "STRING",
+  "verificationDocType": "STRING"
+}
+
+6. SCREEN ROADMAP & SCOPE
+Common & Onboarding Screens
+
+    Screen 01: Splash & Welcome Screen: Branded presentation featuring logonobg.png, app tagline, and smooth entry actions.
+
+    Screen 02: Role Selection Screen: Two high-contrast cards: "I am a Senior" (simplified, high-accessibility UI) vs. "I am a Caregiver/Admin" (monitoring dashboard).
+
+    Screen 03: Auth & Pairing Screen: Phone OTP / Email auth featuring logonobg.png in the header, paired with a 6-digit linking code system connecting seniors to caregivers.
+
+Senior Stream (Accessible, Clean, Non-Cluttered)
+
+    Screen 04: Senior Simple Dashboard: Massive SOS button, toggleable live location switch, real-time battery card, next medication banner, and quick benefits shortcut.
+
+    Screen 05: Medicine Tracker & Adherence: Daily chronological dose schedule, large single-tap "Mark Taken" button, and expandable "Dos & Don'ts" safety guide.
+
+    Screen 06: Live Location & Battery Sharing View: Clear status display showing active tracking status and connected caregiver contact cards.
+
+    Screen 07: Emergency SOS & Voicemail Dispatcher: 3-second accidental tap cancellation window, followed by a large "Hold to Record" emergency audio recorder sent directly to caregiver devices.
+
+    Screen 08: Senior Benefits Vault: Searchable directory for public transit concessions, priority senior temple darshan routes, and state healthcare benefits.
+
+Caregiver / Admin Stream (Supervision, Tracking & Management)
+
+    Screen 09: Caregiver Main Dashboard: List of linked seniors with real-time battery indicators, last known GPS timestamps, and immediate medication status chips.
+
+    Screen 10: Senior Live Map & Telemetry Screen: Full-screen interactive map with pins for linked seniors, route histories, and low-battery warning indicators.
+
+    Screen 11: Medication Management Hub: Caregiver interface to add, edit, and delete medications, configure dosage hours, and enforce Dos & Don'ts.
+
+    Screen 12: Alerts & Emergency Voice Message Hub: Dedicated inbox for missed dose notifications, low-battery warnings (<15%), and an integrated audio waveform player for emergency voice notes.
+
+    Screen 13: Health & Adherence Analytics: Weekly/monthly visual charts (fl_chart) tracking senior compliance percentages.
+
+7. EXECUTION PROTOCOL (CRITICAL REQUIREMENT)
+
+Do NOT generate the entire codebase at once. Strictly follow this phase-by-phase procedure:
+
+    Step 1: Setup, Assets & Scalability:
+
+        Configure pubspec.yaml dependencies, assets (assets/images/logonobg.png), and flutter_launcher_icons with appicon.png.
+
+        Initialize ScreenUtilInit, AppTheme with color tokens, and Riverpod root providers.
+
+        Wait for my review and explicit approval.
+
+    Step 2: Models & Firebase Contracts:
+
+        Generate typed Dart models with fromJson/toJson mapping to the Firestore schema.
+
+        Wait for my review and explicit approval.
+
+    Step 3: Screen-by-Screen Implementation:
+
+        Implement one screen at a time starting from Screen 01.
+
+        Incorporate logonobg.png where specified.
+
+        Strictly verify layout constraints against ui.png, ensuring enhanced visuals, responsive .w/.h/.sp units, and zero overflow errors.
+
+        Request confirmation and feedback after each screen before moving to the next.

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Emergency Help App - Dashboard">
+  <title>Dashboard — Emergency Help App</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Mobile Overlay ===== -->
+  <div class="mobile-overlay"></div>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon"><i class="bi bi-shield-fill-check"></i></div>
+      <span>Emergency Help</span>
+    </div>
+
+    <ul class="navbar-nav">
+      <li><a href="#emergency" class="nav-link active"><i class="bi bi-exclamation-triangle"></i> SOS</a></li>
+      <li><a href="#quick-actions" class="nav-link"><i class="bi bi-lightning"></i> Actions</a></li>
+      <li><a href="#contacts" class="nav-link"><i class="bi bi-people"></i> Contacts</a></li>
+      <li><a href="#location" class="nav-link"><i class="bi bi-geo-alt"></i> Location</a></li>
+      <li><a href="#services" class="nav-link"><i class="bi bi-hospital"></i> Services</a></li>
+      <li><a href="#activity" class="nav-link"><i class="bi bi-clock-history"></i> Activity</a></li>
+    </ul>
+
+    <div class="navbar-right">
+      <div class="navbar-user">
+        <span class="user-avatar">U</span>
+        <span class="user-display-name">User</span>
+      </div>
+      <button class="btn-logout" onclick="EmergencyApp.logout()">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Logout</span>
+      </button>
+      <button class="hamburger" onclick="EmergencyApp.toggleMobileMenu()" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Main Content ===== -->
+  <main class="main-content">
+
+    <!-- Page Title -->
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Welcome back, <strong class="user-display-name">User</strong>. Stay safe and prepared.</p>
+
+    <!-- ===== Emergency SOS Card ===== -->
+    <section id="emergency" class="sos-card">
+      <div class="sos-content">
+        <h3>Are you in an emergency?</h3>
+        <p>Press the button below to immediately alert emergency services and your trusted contacts.</p>
+        <button class="btn-sos" onclick="EmergencyApp.sosConfirm()">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          SOS — GET HELP
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Quick Actions ===== -->
+    <section id="quick-actions">
+      <div class="section-header">
+        <h3><i class="bi bi-lightning-charge-fill text-primary me-2"></i>Quick Actions</h3>
+      </div>
+      <div class="actions-grid">
+
+        <div class="action-card" onclick="EmergencyApp.sosConfirm()">
+          <div class="card-icon red"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          <h5>Emergency SOS</h5>
+          <p>Trigger emergency alert immediately</p>
+          <button class="btn btn-primary" onclick="event.stopPropagation(); EmergencyApp.sosConfirm();">Activate</button>
+        </div>
+
+        <div class="action-card" onclick="EmergencyApp.shareLocation()">
+          <div class="card-icon blue"><i class="bi bi-geo-alt-fill"></i></div>
+          <h5>Share Location</h5>
+          <p>Share your current location with contacts</p>
+          <button class="btn btn-primary" onclick="event.stopPropagation(); EmergencyApp.shareLocation();">Share</button>
+        </div>
+
+        <div class="action-card" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">
+          <div class="card-icon green"><i class="bi bi-people-fill"></i></div>
+          <h5>Emergency Contacts</h5>
+          <p>Manage your trusted contacts</p>
+          <button class="btn btn-primary" onclick="event.stopPropagation(); document.getElementById('contacts').scrollIntoView({behavior:'smooth'});">View</button>
+        </div>
+
+        <div class="action-card" onclick="EmergencyApp.callService('Nearby Hospitals')">
+          <div class="card-icon green"><i class="bi bi-hospital-fill"></i></div>
+          <h5>Nearby Hospitals</h5>
+          <p>Find hospitals near your location</p>
+          <button class="btn btn-primary" onclick="event.stopPropagation(); EmergencyApp.callService('Nearby Hospitals');">Find</button>
+        </div>
+
+        <div class="action-card" onclick="EmergencyApp.callService('Police')">
+          <div class="card-icon blue"><i class="bi bi-shield-fill"></i></div>
+          <h5>Police Assistance</h5>
+          <p>Contact local police department</p>
+          <button class="btn btn-primary" onclick="event.stopPropagation(); EmergencyApp.callService('Police');">Call</button>
+        </div>
+
+        <div class="action-card" onclick="EmergencyApp.callService('Fire & Rescue')">
+          <div class="card-icon yellow"><i class="bi bi-fire"></i></div>
+          <h5>Fire & Rescue</h5>
+          <p>Contact fire and rescue services</p>
+          <button class="btn btn-primary" onclick="event.stopPropagation(); EmergencyApp.callService('Fire & Rescue');">Call</button>
+        </div>
+
+        <div class="action-card" onclick="EmergencyApp.callService('Emergency Helpline')">
+          <div class="card-icon gray"><i class="bi bi-telephone-fill"></i></div>
+          <h5>Emergency Helpline</h5>
+          <p>Call the national emergency number</p>
+          <button class="btn btn-primary" onclick="event.stopPropagation(); EmergencyApp.callService('Emergency Helpline');">Call</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Emergency Contacts ===== -->
+    <section id="contacts">
+      <div class="section-header">
+        <h3><i class="bi bi-people-fill text-primary me-2"></i>Emergency Contacts</h3>
+        <button class="btn btn-primary" onclick="EmergencyApp.openModal('addContactModal')">
+          <i class="bi bi-plus-lg"></i> Add Contact
+        </button>
+      </div>
+      <div class="contacts-grid" id="contacts-list">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ===== Location Section ===== -->
+    <section id="location">
+      <div class="section-header">
+        <h3><i class="bi bi-geo-alt-fill text-primary me-2"></i>Current Location</h3>
+      </div>
+      <div class="location-card">
+        <div class="loc-header">
+          <div class="loc-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <h5>Your Location</h5>
+          </div>
+          <span class="loc-status pending" id="loc-status">Locating...</span>
+        </div>
+        <div class="location-coords">
+          <div class="coord-item">
+            <div class="coord-label">Latitude</div>
+            <div class="coord-value" id="coord-lat">—</div>
+          </div>
+          <div class="coord-item">
+            <div class="coord-label">Longitude</div>
+            <div class="coord-value" id="coord-lng">—</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="EmergencyApp.shareLocation()">
+          <i class="bi bi-share-fill"></i> Share My Location
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Emergency Services ===== -->
+    <section id="services">
+      <div class="section-header">
+        <h3><i class="bi bi-hospital-fill text-primary me-2"></i>Emergency Services</h3>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="svc-icon police"><i class="bi bi-shield-fill"></i></div>
+          <div class="svc-info">
+            <h5>Police</h5>
+            <p>Law enforcement assistance</p>
+          </div>
+          <button class="btn btn-primary" onclick="EmergencyApp.callService('Police')">Call</button>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon ambulance"><i class="bi bi-heart-pulse-fill"></i></div>
+          <div class="svc-info">
+            <h5>Ambulance</h5>
+            <p>Medical emergency services</p>
+          </div>
+          <button class="btn btn-primary" onclick="EmergencyApp.callService('Ambulance')">Call</button>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon fire"><i class="bi bi-fire"></i></div>
+          <div class="svc-info">
+            <h5>Fire & Rescue</h5>
+            <p>Fire department services</p>
+          </div>
+          <button class="btn btn-primary" onclick="EmergencyApp.callService('Fire & Rescue')">Call</button>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon hospital"><i class="bi bi-hospital-fill"></i></div>
+          <div class="svc-info">
+            <h5>Hospital</h5>
+            <p>Find nearby hospitals</p>
+          </div>
+          <button class="btn btn-primary" onclick="EmergencyApp.callService('Hospital')">Find</button>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon helpline"><i class="bi bi-telephone-fill"></i></div>
+          <div class="svc-info">
+            <h5>Emergency Helpline</h5>
+            <p>National emergency number</p>
+          </div>
+          <button class="btn btn-primary" onclick="EmergencyApp.callService('Emergency Helpline')">Call</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Recent Activity ===== -->
+    <section id="activity">
+      <div class="section-header">
+        <h3><i class="bi bi-clock-history text-primary me-2"></i>Recent Activity</h3>
+      </div>
+      <div class="activity-list" id="activity-list">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SOS Confirmation Modal ===== -->
+  <div class="modal-overlay" id="sosModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="EmergencyApp.closeModal('sosModal')" aria-label="Close"><i class="bi bi-x"></i></button>
+      <div class="modal-icon danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      <h3>Activate Emergency SOS?</h3>
+      <p>Are you sure you want to activate emergency assistance? This will alert your emergency contacts and simulate contacting emergency services.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="EmergencyApp.closeModal('sosModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="EmergencyApp.activateSOS()">
+          <i class="bi bi-exclamation-triangle-fill"></i> Activate SOS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Add Contact Modal ===== -->
+  <div class="modal-overlay" id="addContactModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="EmergencyApp.closeModal('addContactModal')" aria-label="Close"><i class="bi bi-x"></i></button>
+      <div class="modal-icon success"><i class="bi bi-person-plus-fill"></i></div>
+      <h3>Add Emergency Contact</h3>
+      <p>Add a trusted person to notify during emergencies.</p>
+      <form class="modal-form" id="addContactForm" novalidate>
+        <div class="form-group">
+          <label for="contact-name">Contact Name</label>
+          <input type="text" id="contact-name" placeholder="e.g. Jane Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="contact-phone">Phone Number</label>
+          <input type="tel" id="contact-phone" placeholder="e.g. +1 555 123 4567" required>
+        </div>
+        <div class="form-group">
+          <label for="contact-relationship">Relationship</label>
+          <input type="text" id="contact-relationship" placeholder="e.g. Parent, Sibling, Friend">
+        </div>
+        <div class="modal-actions" style="margin-top: 0.5rem;">
+          <button type="button" class="btn btn-outline" onclick="EmergencyApp.closeModal('addContactModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Add Contact
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

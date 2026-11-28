@@ -1,0 +1,262 @@
+====================================================================
+SNRASSIST — PROJECT RESUME (as of 2026-09-14)
+====================================================================
+Reference Files : MASTER.txt (features,master prompt,phases) , ui.png (Ui features) U can also make even more good looking and smooth animations and refine ents in ui to keep the app simple and professional and UI with life no like dead.
+MASTER PHASE STATUS (from MASTER.txt):
+Screen 01: Splash — ✅ Completed (ambient breathing logo, Get Started CTA)
+Screen 02: Role Selection — ✅ Completed (two cards, staggered entrance, tags removed)
+Screen 03: Auth — ✅ Completed (email/password sign-in/createAccount, 20s timeout, friendly errors)
+Screen 04: Senior Simple Dashboard — ✅ Completed (SOS, battery/location, meds, perks shortcut, ambient blobs)
+Screen 05: Medicine Tracker & Adherence — ✅ Completed (full daily plan, large take/skip buttons, Dos/Don't expandable guide)
+Screen 06: Live Location & Battery Sharing View — ✅ Completed (sharing toggle, auto-sync, linked caregiver cards)
+Screen 07: Emergency SOS & Voicemail Dispatcher — ✅ NEW this session
+Screen 08: Senior Benefits Vault — ✅ NEW this session
+Screen 09: Caregiver Main Dashboard — ✅ Completed (linked seniors cards, alerts banner, live-map + inbox appbar actions)
+Screen 10: Senior Live Map & Telemetry (caregiver) — ✅ Completed FINAL WAVE (native CustomPainter map, projected pins, telemetry card)
+Screen 11: Medication Management Hub (caregiver) — ✅ Completed (CRUD meds, schedule, Dos/Don't editor)
+Screen 12: Alerts & Emergency Voice Message Hub (caregiver) — ✅ Completed FINAL WAVE (inbox, filters, resolve, audio playback)
+Screen 13: Health & Adherence Analytics — ✅ Completed FINAL WAVE (fl_chart 7/30-day chart, summary card, day legend)
+
+DONE THIS SESSION (2026-09-14):
+- Verified flutter analyze → 0 issues, flutter test → 9/9 pass, debug APK builds ✅
+- NEW lib/data/repositories/benefit_repository.dart — Firestore stream for benefits_vault collection
+- NEW lib/data/repositories/voice_memo_repository.dart — Firebase Storage upload for .m4a voice memos
+- Added attachVoiceMemo() to emergency_alert_repository.dart (links voice URL to existing alert)
+- Added providers: benefitRepositoryProvider, voiceMemoRepositoryProvider, benefitsVaultProvider
+  to lib/providers/dashboard_providers.dart
+- NEW lib/features/senior/presentation/sos_dispatcher_screen.dart — Screen 07:
+  3-second countdown cancel window + pulsing ring, fire SOS alert, then "Hold to Record"
+  voice message mic with elapsed timer, upload to Firebase Storage, attach to alert or
+  raise standalone voice_message alert; replay last recording; sent/voice-attached chips;
+  full idle/arming/active state machine; entry + ambient animations
+- NEW lib/features/senior/presentation/benefits_vault_screen.dart — Screen 08:
+  search field, category chips (All/Bus/Railway/Temple/Hospital), benefit cards with
+  expandable detail rows (discount, eligibility, how-to-avail, verification doc);
+  loading skeleton, Firestore error + retry, empty vault state, empty-filter state;
+  entry animations
+- Updated senior_dashboard.dart: SOS button → navigates to SosDispatcherScreen (removed
+  inline confirm bottom sheet + _raiseSos helper), new "Senior Perks" shortcut card →
+  navigates to BenefitsVaultScreen; removed unused imports (EmergencyAlert, GeoCoordinate)
+- FIXED overflow (yellow/black striped bar) on senior dashboard: _SectionCard title wrapped
+  in Expanded (maxLines 1 + ellipsis); _MedRow take/skip action row wrapped in
+  Flexible(fit: FlexFit.loose); _ActionButton compacted (padding 10.w, minimumSize Size(0,0),
+  tapTargetSize shrinkWrap, icon 16.sp); med name maxLines 1 + ellipsis. Re-verified analyze/
+  test/build after fix.
+- FINAL WAVE — Screen 10: NEW lib/features/caregiver/presentation/caregiver_live_map_screen.dart
+  native CustomPainter animated "map" (no Google Maps API key): soft grid + sweeping roads +
+  breathing location ring + projected senior pins with battery ring + distance; auto-focus on
+  requested senior (focusSeniorUid) or first with live location; pulsing-at-risk pins; low-battery
+  banner; telemetry card (battery %, last-coordinate, updated-ago); refresh action; loading/empty/
+  error states; MapPainter + road curves drawn relative to synthetic bounds
+- FINAL WAVE — Screen 12: NEW lib/features/caregiver/presentation/alerts_hub_screen.dart
+  full inbox via caregiverInboxProvider (includes resolved), senior-name lookup via linked seniors,
+  filter chips (All/SOS/Voice/Low battery/Med missed) with live counts, open-badge cards,
+  voice-message playback via audioplayers UrlSource (play/stop, auto-reset on complete),
+  one-tap Resolve, relative timestamps, location shown, loading skeleton + error retry + empty states
+- FINAL WAVE — Screen 13: NEW lib/features/caregiver/presentation/adherence_analytics_screen.dart
+  7/30-day toggle, fl_chart BarChart of daily adherence % (bars colored by score, 0-110 grid,
+  touch tooltips, weekday+day labels), summary row (avg %, doses taken, skipped), Recent days legend
+  chips; powder/amber/red score colors; no-meds / error / loading states
+- Data: added watchInboxForCaregivers() to emergency_alert_repository.dart (all alerts incl.
+  resolved, sorted desc, take 200); caregiverInboxProvider in dashboard_providers.dart
+- Nav wiring: caregiver_dashboard.dart appbar actions → CaregiverLiveMapScreen + AlertsHubScreen
+  (inbox bell with open-count badge); reused shared _routeBuilder; senior detail: location card
+  tappable → CaregiverLiveMapScreen(focusSeniorUid: senior.uid), new "Health insights" teaser card →
+  AdherenceAnalyticsScreen(senior); shared fade+slide route helper
+- fl_chart 0.70.2 API notes: SideTitleWidget requires `meta` (not axisSide);
+  BarTouchTooltipData uses tooltipRoundedRadius (double), not tooltipBorderRadius
+
+CRITICAL FIXES (earlier sessions):
+- Fixed Firestore rules: user had `allow read, write: if false` → change to `if request.auth != null` so auth writes succeed.
+- Added Android location permissions (ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION) to AndroidManifest.xml
+- Removed native splash "logo-only" screen → flutter_native_splash now color-only (#F5F9FD)
+- Removed "Simple & Safe" / "Monitor & manage" tags from role cards per user request
+- _friendlyError + _timeout (20s) in auth_controller.dart for resilient auth
+- Fixed deprecated geolocator desiredAccuracy → LocationSettings
+
+NEW FILES (earlier):
+- lib/features/senior/presentation/live_sharing_screen.dart — Screen 06
+- lib/features/senior/presentation/medicine_tracker.dart — Screen 05
+- lib/features/caregiver/presentation/med_management_hub.dart — Screen 11
+- lib/features/caregiver/presentation/med_form_screen.dart — Add/edit medication form
+
+ALL ROADMAP SCREENS ARE NOW BUILT (01–13). Remaining polish opportunities:
+- Honor-a-blessing micro-interactions, more voice/SOS refinements if user wants
+- Flutter/Kotlin "Built-in Kotlin" plugin migration warning appears during Gradle build
+  (informational only — APK still builds); consider upgrading plugins when convenient
+- Optional: real waveform in alerts hub / audio visualizer in SOS dispatcher
+- True server-side FCM push is now SCAFFOLDED (functions/) but requires the user to run
+  `firebase deploy --only functions` once; until then the in-app Firestore-stream-driven
+  local notification path is the live MVP (see HEALTH MONITOR & BACKEND PHASE below)
+- Hardening pass: propagate caregiverIds onto meds/logs/docs to tighten Firestore rules
+  beyond `authenticated users` (see firestore.rules comments)
+
+HEALTH MONITOR & BACKEND PHASE (DONE THIS SESSION):
+- NEW lib/core/services/health_monitor_service.dart — auto-detects what only the device
+  can know and raises the missing alert types (low_battery, med_missed were NEVER raised
+  anywhere before; only SOS/voice were):
+  * _sweepMissed: fetches the senior's active meds + today's logs once, compares each
+    "HH:mm" slot; a dose with NO taken/skipped response after 30 min grace raises a
+    med_missed alert with DETERMINISTIC id → idempotent, never duplicates
+  * _sweepBattery: battery <= 15% raises low_battery once PER DAY (deterministic id),
+    DeviceStatusService returns a neutral 85 when the sensor is missing → no false alerts
+  * sweep() is try/catch-wrapped per check; both run in parallel via Future.wait
+- Existing alerts repo gained alertDocExists(alertId) for de-dupe (direct doc get)
+- MedicationRepository gained one-shot fetchActiveMedsForSenior + fetchLogsForSeniorSince
+- dashboard_providers.dart: healthMonitorServiceProvider + healthMonitorBootstrapProvider
+  (senior-only, 30s first sweep then every 10 min while app is alive; Timer cancelled via
+  ref.onDispose); watched in app.dart _FcmBootstrap next to fcm + medReminderSync
+- NEW functions/ — production Firebase backend:
+  * index.js: onDocumentCreated('emergency_alerts/{id}') → reads caregiver's fcmToken from
+    users collection, sendMulticast to all linked caregivers, notification title per type,
+    data.payload = type so the app's _NotificationRouter deep-links on tap
+  * package.json (firebase-functions v2 + admin, region asia-south1)
+  * Deploy: cd functions && npm install && firebase deploy --only functions
+- NEW firestore.rules at repo root (rules_version 2, deployable) + firebase.json now includes
+  `"firestore": {"rules": "firestore.rules"}`; rules mirror app queries exactly, documented
+- Verification: flutter analyze 0 issues, flutter test 9/9 pass, flutter build apk --debug
+  succeeds, node --check functions/index.js ok
+
+NEXT PHASE — NOTIFICATIONS & PUSH SERVICES (DONE THIS SESSION):
+- NEW lib/core/services/fcm_service.dart — FCM + local notifications:
+  * FcmService.initialize(uid): requests permission, fetches FCM token, saves it to the
+    user's Firestore doc (fcmToken field), listens onTokenRefresh + onMessage (foreground →
+    local notification via NotificationService) + onMessageOpenedApp
+  * onFcmBackgroundMessage top-level @pragma(entry-point) handler for killed-app messages
+  * NotificationService singleton: Android channel 'snrassist_alerts' (high importance),
+    iOS settings, showLocal() heads-up notifications, notification-tap callback
+- NEW lib/core/services/caregiver_alert_listener.dart — CaregiverAlertListener root widget:
+  watches caregiverInboxProvider + linked seniors, and the moment a NEW unresolved alert lands
+  in Firestore fires a local heads-up notification (SOS / voice message / low battery / med
+  missed copy via AlertNaming); first-load alerts are marked seen (no notification spam)
+- NEW lib/core/services/med_reminder_scheduler.dart — daily repeating medicine reminders:
+  zonedSchedule with timezone DB, translates active meds' "HH:mm" scheduleTimes to daily
+  alarms on the senior's own device (inexactAllowWhileIdle, matchDateTimeComponents: time),
+  deterministic ids, cancels+reschedules whenever the plan changes
+- lib/providers/dashboard_providers.dart — added fcmServiceProvider, medReminderSchedulerProvider,
+  medReminderSyncProvider (senior-only, re-schedules daily med alarms when active meds change),
+  fcmBootstrapProvider (runs FCM init whenever signed-in user changes)
+- lib/main.dart — Firebase.initializeApp FIRST, then setForegroundNotificationPresentationOptions,
+  register onBackgroundMessage, and init NotificationService before runApp
+- lib/app.dart — _FcmBootstrap ConsumerWidget keeps fcmBootstrap + medReminderSync +
+  healthMonitorBootstrap alive; CaregiverAlertListener wraps the app for caregiver
+  notifications; all short-circuit with Firebase.apps.isEmpty guard so widget tests
+  (no Firebase) still pass
+- android/app/src/main/AndroidManifest.xml — added POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED,
+  WAKE_LOCK, VIBRATE permissions for notifications
+- pubspec.yaml — added timezone 0.10.1 (required by zonedSchedule)
+- android/ios scheduling: no iOS build presently (Android device is the target)
+- Verification: flutter analyze 0 issues, flutter test 9/9 pass, flutter build apk --debug succeeds
+
+FIREBASE DEEP-LINK & SETTINGS PHASE (DONE THIS SESSION):
+- NEW lib/core/navigation/app_navigator.dart — global appNavigatorKey for routing from
+  notification taps (which have no BuildContext)
+- NotificationService now stores pendingPayload on tap; FcmService sets it from
+  onMessageOpenedApp (cold start) and foreground messages pass type payloads
+- lib/app.dart — MaterialApp uses appNavigatorKey; new _NotificationRouter ConsumerWidget
+  routes on tap once signed in: caregiver + alert payload (sos_tap/voice_message/
+  low_battery/med_missed) → AlertsHubScreen; senior + med_reminder → MedicineTracker
+- MedReminderScheduler notifications now carry payload 'med_reminder' so taps deep-link
+- User model gained notificationsEnabled (default true) under notifications.remindersEnabled;
+  added UserRepository.updateNotificationPrefs(uid, remindersEnabled)
+- AuthController.updateProfile() to apply local pref changes instantly
+- medReminderSyncProvider now cancels alarms when reminders disabled, re-schedules
+  automatically when re-enabled (fires-and-forgets scheduleFor)
+- Senior dashboard: new "Medicine reminders" section with Switch (activeThumbColor),
+  toggles persist to Firestore + update profile in-memory
+- Regenerated Android launcher icon via `dart run flutter_launcher_icons` (appicon.png,
+  adaptive background #1E5A96) per MASTER.txt phase 1
+- Verification: flutter analyze 0 issues, flutter test 9/9 pass, flutter build apk --debug
+  succeeds with the fresh launcher icon
+
+FILES TO REVIEW (latest additions):
+- lib/app.dart + lib/main.dart (navigator key, _NotificationRouter, boot wiring)
+- lib/core/navigation/app_navigator.dart (global navigator key)
+- lib/core/services/fcm_service.dart (FCM + NotificationService + pending payload)
+- lib/core/services/health_monitor_service.dart (auto med_missed + low_battery alerts)
+- lib/core/services/caregiver_alert_listener.dart (on-device caregiver alerts)
+- lib/core/services/med_reminder_scheduler.dart (daily med alarms + med_reminder payload)
+- lib/data/repositories/medication_repository.dart (+ one-shot fetches for monitor)
+- lib/data/repositories/emergency_alert_repository.dart (+ alertDocExists)
+- lib/providers/auth_controller.dart (updateProfile) + dashboard_providers.dart
+- functions/index.js + functions/package.json (server-side FCM push — deployable)
+- firestore.rules + firebase.json (version-controlled deployable rules)
+- lib/features/senior/presentation/senior_dashboard.dart (reminder toggle)
+- android/app/src/main/AndroidManifest.xml (notification permissions)
+- lib/features/caregiver/presentation/caregiver_live_map_screen.dart (Screen 10)
+- lib/features/caregiver/presentation/alerts_hub_screen.dart (Screen 12)
+- lib/features/caregiver/presentation/adherence_analytics_screen.dart (Screen 13)
+
+NOTE: No device/emulator was available during this session; build verification
+was done via `flutter build apk --debug` which succeeded.
+
+=====================================================================
+UI ENHANCEMENT & RESPONSIVENESS PHASE
+=====================================================================
+
+Requested enhancements selected by user: medication-status chips on caregiver
+dashboard, audio waveform visualizer for voice playback, and a full responsive
+recheck ensuring no RenderFlex overflow ("yellow bar") at 320x568 @1.3x text.
+
+1. MEDICATION STATUS CHIP (caregiver dashboard _SeniorCard)
+   - New _medStatusChip(context, ref) on each senior card.
+   - Uses activeMedsProvider + medLogsProvider + buildTodayPlan to compute:
+     * missed > 0  -> red "N doses awaiting answer" (error icon)
+     * next != null -> accent-orange "Next {prettyTime}" (schedule icon)
+     * otherwise   -> green "All doses answered today" (check icon)
+   - Card restructured as Column (avatar + chip row when applicable).
+
+2. VOICE WAVEFORM (lib/features/shared/voice_waveform.dart)
+   - Reusable VoiceWaveform StatefulWidget (color, seed, barCount=28, height=36).
+   - Seed-deterministic bar heights via Random(seed).
+   - AnimationController breath pulse (0.5->1.0) on unplayed bars while playing.
+   - Progress fill from positionMs/durationMs; full-width when zero.
+
+3. ALERTS HUB WAVEFORM (alerts_hub_screen.dart)
+   - New _positionMs/_durationMs + subscriptions on _AlertsHubScreenState.
+   - _togglePlay resets duration/position to 0.
+   - _AudioControl rewritten: VoiceWaveform + play/stop IconButton + label.
+   - _AlertCard now receives positionMs/durationMs.
+
+4. SOS DISPATCHER REPLAY WAVEFORM (sos_dispatcher_screen.dart)
+   - New replay state: _replaying, _replayPositionMs, _replayDurationMs + subs.
+   - _replayLast toggles play/stop; on stop clears subs.
+   - _buildVoiceSentPill: centered sent pill + full-width VoiceWaveform.
+
+5. RESPONSIVE / OVERFLOW SMOKE TEST (test/overflow_smoke_test.dart)
+   - 11 widget tests at 320x568 (logical 640x1136 physical, dpr 2) with
+     TextScaler.linear(1.3). Fake repos via `implements` + ProviderScope.
+   - ScreenUtilInit(375x812) for .w/.h/.sp/.r extensions.
+   - addTearDown pumps SizedBox to dispose ScreenUtilInit cleanly.
+   - Takes 4 fixed pumps (200 + 3x400ms); asserts no exception.
+   - Screens covered: senior/caregiver dashboards, alerts hub, adherence,
+     med hub, senior detail, live map, live sharing, benefits vault,
+     medicine tracker, SOS dispatcher.
+
+6. BUGS FOUND & FIXED DURING SMOKE TEST
+   a) senior_dashboard _buildIn: Interval(start, start+0.5) asserted
+      end <=1.0 when start >=0.5. Fixed: clamped end to 1.0.
+   b) caregiver_senior_detail _DetailCard header Row: long label without
+      Expanded overflowed right. Fixed: Expanded + maxLines:1 + ellipsis.
+   c) caregiver_live_map_screen _project: clamp(22.0, size.width - 22.0)
+      threw when width < 44. Fixed: edge = min(22, size/2).
+   d) caregiver_live_map_screen painter: cell=0 caused infinite for loop.
+      Fixed: early return when cell <=0 or size.isEmpty.
+   e) caregiver_live_map_screen Column body overflow 7.2px bottom.
+      Fixed: LayoutBuilder + SingleChildScrollView + fixed mapHeight.
+   f) medicine_tracker _DayPlan header Row: text overflowed 70px right.
+      Fixed: Expanded + maxLines:1 + ellipsis.
+   g) live_sharing _ContactCard badge: overflowed 49px right. Fixed:
+      badge Flexible + inner Text Flexible with ellipsis.
+   h) senior_dashboard _MedRow: time chip + status pill overflowed 223.8px
+      width. Fixed: both wrapped in Flexible(flex:1)+FittedBox(scaleDown);
+      info Column gets Expanded(flex:3).
+   i) Caregiver dashboard test marker: 'doses' not in all chip variants.
+      Fixed: flexible check across 'dose'|'Next '|'answered'.
+
+=====================================================================
+END OF RESUME
+=====================================================================
+Session   Resume Flutter work after reading Resume.txt
+  Continue  opencode -s ses_f602b352fffeRRbFz2y11hoibI
+  Right Overflowed by 103 pixels at Senior Home the buttons Take and Skip buttons section and senior perks are empty fill em with some related data , and not getting a remainder for taking medicine Convert the entire app ui to a bit like smooth Glassmorphism and a little life animations not too heavy 
